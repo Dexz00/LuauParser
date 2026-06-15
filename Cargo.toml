@@ -1,0 +1,29 @@
+[package]
+name = "luau-parser"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.70"
+authors = ["Dexz <alyssonribeiro085@gmail.com>"]
+description = "A complete, hand-written parser for the Luau programming language (lexer + recursive-descent parser + typed AST + error recovery)."
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/Dexz00/LuauParser"
+homepage = "https://github.com/Dexz00/LuauParser"
+readme = "README.md"
+keywords = ["luau", "lua", "parser", "ast", "roblox"]
+categories = ["parser-implementations", "development-tools"]
+
+[lib]
+name = "luau_parser"
+path = "src/lib.rs"
+
+[[bin]]
+name = "luau-parse"
+path = "src/bin/luau-parse.rs"
+
+[dependencies]
+
+[dev-dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true

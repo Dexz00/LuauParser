@@ -1,0 +1,11 @@
+# Normalize line endings to LF in the repository for all text files,
+# so checkouts are consistent across Windows / Linux / macOS and CI.
+* text=auto eol=lf
+
+# Explicit for the file types in this project.
+*.rs   text eol=lf
+*.toml text eol=lf
+*.md   text eol=lf
+*.yml  text eol=lf
+*.lua  text eol=lf
+*.luau text eol=lf
