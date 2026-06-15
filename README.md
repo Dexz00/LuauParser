@@ -1,5 +1,9 @@
 # luau-parser
 
+[![CI](https://github.com/Dexz00/LuauParser/actions/workflows/ci.yml/badge.svg)](https://github.com/Dexz00/LuauParser/actions/workflows/ci.yml)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
+[![Rust](https://img.shields.io/badge/rust-1.70%2B-orange.svg)](https://www.rust-lang.org)
+
 A complete, dependency-free parser for the [Luau](https://luau.org) programming
 language — Roblox's gradually-typed dialect of Lua 5.1 — written in safe Rust.
 
@@ -86,6 +90,16 @@ let lexed = luau_parser::tokenize("local x = 0xFF");
 for tok in &lexed.tokens {
     println!("{:?} @ {}", tok.kind, tok.span);
 }
+```
+
+### Walking the AST
+
+There is no built-in visitor; traversal is a plain recursive `match` on the
+node kinds. A complete, runnable AST walker (counting declarations, calls and
+expressions) lives in [`examples/walk_ast.rs`](examples/walk_ast.rs):
+
+```sh
+cargo run --example walk_ast
 ```
 
 ## Command-line tool
